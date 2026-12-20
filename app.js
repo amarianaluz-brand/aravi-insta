@@ -178,7 +178,7 @@ function montarGrade() {
 const achar = (id) => [...todos(), ...destaques()].find((p) => p.id === id);
 function abrir(id, empurrar = true) {
   const p = achar(id); if (!p) return;
-  aberto = p; alternarForm.quadro = ''; alternarForm.aberto = false; alternarForm.modo = 'ajuste'; pararGravacao(true);
+  aberto = p; blocoLegenda.editando = false; alternarForm.quadro = ''; alternarForm.aberto = false; alternarForm.modo = 'ajuste'; pararGravacao(true);
   $('#p-titulo').textContent = p.titulo;
   $('#p-sub').textContent = ehDestaque(p) ? 'destaque · capa + ' + (p.slides.length - 1) + ' stories' : [dataDe(p) && dataCurta(dataDe(p)), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
   desenhar();
@@ -200,20 +200,92 @@ function carrossel(p) {
     const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
     if (i === trilho.atual) return; trilho.atual = i;
     contador.textContent = i + 1 + '/' + n; [...pontos.children].forEach((x, k) => x.classList.toggle('atual', k === i));
-    const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);
+    const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);  // o campo do ajuste acompanha o slide da tela
+    slideAtual(i);
   }, { passive: true });
-  trilho.atual = 0; carrossel.trilho = trilho; carrossel.video = p.video ? midias[0] : null;
+  trilho.atual = 0; carrossel.trilho = trilho; carrossel.video = p.video ? midias[0] : null; carrossel.ir = ir;
   if (n === 1) return [el('div', { class: 'carrossel' }, trilho)];
   return [el('div', { class: 'carrossel' }, trilho, contador,
     el('button', { class: 'seta esq', 'aria-label': 'Slide anterior', onclick: () => ir(-1) }, '‹'),
     el('button', { class: 'seta dir', 'aria-label': 'Próximo slide', onclick: () => ir(1) }, '›')), pontos];
 }
+/* ---------- textos dos slides e legenda: copiar, reescrever, editar ---------- */
+function copiar(txt, msg) {
+  const velho = () => {
+    const t = el('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }); t.value = txt; document.body.append(t); t.select();
+    try { document.execCommand('copy'); avisar(msg); } catch { avisar('Não deu para copiar: segure o dedo no texto e copie.'); }
+    t.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => avisar(msg), velho); else velho();
+}
+const indiceAtual = () => (carrossel.trilho ? carrossel.trilho.atual || 0 : 0);
+const textoDoSlide = (p, i) => (p.textos || [])[Math.min(i, (p.textos || []).length - 1)] || '';
+const todosTextos = (p) => p.textos.map((t, k) => 'Slide ' + (k + 1) + '\n' + t).join('\n\n');
+function slideAtual(i) {  // atualiza o texto do slide e a miniatura do formulário quando o slide muda
+  const p = aberto; if (!p) return;
+  const n = p.slides.length;
+  const tt = $('#ts-titulo'), tx = $('#ts-texto'), mi = $('#f-mini'), mn = $('#f-mini-n');
+  if (tt && n > 1) tt.textContent = 'Texto do slide ' + (i + 1);
+  if (tx) tx.textContent = textoDoSlide(p, i) || '(sem texto neste slide)';
+  if (mi) mi.src = p.slides[i]; if (mn) mn.textContent = 'Slide ' + (i + 1) + ' de ' + n;
+}
+function irParaSlide(i) { const t = carrossel.trilho; if (t) t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+function blocoTextos(p) {
+  if (!p.textos || !p.textos.some(Boolean)) return null;
+  const varios = p.slides.length > 1 && !p.video, i = indiceAtual();
+  return el('div', { class: 'bloco' },
+    el('h3', { id: 'ts-titulo' }, varios ? 'Texto do slide ' + (i + 1) : 'Texto da capa'),
+    el('div', { class: 'texto-slide', id: 'ts-texto' }, textoDoSlide(p, i) || '(sem texto neste slide)'),
+    el('div', { class: 'acoes' },
+      el('button', { class: 'botao', onclick: () => copiar(textoDoSlide(p, indiceAtual()), varios ? 'Texto do slide ' + (indiceAtual() + 1) + ' copiado.' : 'Texto copiado.') }, varios ? '📋 Copiar este slide' : '📋 Copiar o texto'),
+      varios && el('button', { class: 'botao', onclick: () => copiar(todosTextos(p), 'Textos dos ' + p.textos.length + ' slides copiados.') }, '📋 Copiar todos os slides')),
+    el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: reescreverSlide }, '✏️ Reescrever este texto')));
+}
+function reescreverSlide() {
+  const p = aberto, i = indiceAtual();
+  alternarForm(true, 'ajuste');
+  const s = $('#f-slide'); if (s) s.value = String(i + 1);
+  const t = $('#f-texto'); if (t) { t.value = 'Novo texto' + (p.slides.length > 1 && !p.video ? ' do slide ' + (i + 1) : ' da capa') + ':\n' + textoDoSlide(p, i); t.focus(); }
+}
+function blocoLegenda(p, minhas) {
+  const ed = minhas.filter((a) => a.tipo === 'legenda').pop(), atual = ed ? ed.texto : p.legenda || '';
+  if (blocoLegenda.editando) {
+    const ta = el('textarea', { id: 'f-legenda', class: 'editar-legenda' }); ta.value = atual;
+    return el('div', { class: 'bloco' }, el('h3', {}, 'Editar legenda'),
+      el('p', { class: 'dica' }, 'Mude o que quiser e toque em Salvar. A Mari aplica no post.'), ta,
+      el('div', { class: 'acoes' },
+        el('button', { class: 'botao', onclick: () => { blocoLegenda.editando = false; redesenhar(); } }, 'Cancelar'),
+        el('button', { class: 'botao', onclick: () => copiar($('#f-legenda').value, 'Legenda copiada.') }, '📋 Copiar'),
+        el('button', { class: 'botao azul', onclick: salvarLegenda }, 'Salvar')));
+  }
+  return el('div', { class: 'bloco' }, el('h3', {}, 'Legenda'),
+    ed && el('p', { class: 'dica' }, 'Editada por ' + autorDe(ed) + ' · ' + ed.quando + (ed.local ? ' · só neste aparelho' : '') + '. A Mari aplica no post.'),
+    el('div', { class: 'legenda-post' + (atual ? '' : ' vazia') }, atual || 'Legenda ainda a definir.'),
+    el('div', { class: 'acoes' },
+      el('button', { class: 'botao', onclick: () => { blocoLegenda.editando = true; redesenhar(); setTimeout(() => { const t = $('#f-legenda'); if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); } }, 50); } }, '✏️ Editar legenda'),
+      el('button', { class: 'botao', onclick: () => copiar(atual, 'Legenda copiada.') }, '📋 Copiar legenda')),
+    ed && p.legenda && el('details', { class: 'original' }, el('summary', {}, 'Ver a legenda original'), el('div', { class: 'legenda-post' }, p.legenda)));
+}
+async function salvarLegenda() {
+  const p = aberto, novo = $('#f-legenda').value.trim();
+  const ed = acoesDe(p.id).filter((a) => a.tipo === 'legenda').pop(), atual = ed ? ed.texto : p.legenda || '';
+  if (!novo) return avisar('A legenda está vazia.');
+  if (novo === atual.trim()) { blocoLegenda.editando = false; redesenhar(); return avisar('Nada mudou na legenda.'); }
+  const a = await gravar(base('legenda', { texto: novo }));
+  blocoLegenda.editando = false; redesenhar(); avisar('Legenda salva. A Mari aplica no post.', a);
+}
+function redesenhar() {  // redesenha mantendo o slide da tela e a rolagem da folha
+  const i = indiceAtual(), y = $('#folha').scrollTop; desenhar();
+  if (carrossel.trilho && i) { carrossel.trilho.scrollLeft = i * carrossel.trilho.clientWidth; carrossel.trilho.atual = i; slideAtual(i); }
+  $('#folha').scrollTop = y;
+}
+
 function desenhar() {
   const p = aberto, st = statusDe(p), minhas = acoesDe(p.id);
   const doCliente = p.quem === 'cliente';
   const escolhida = minhas.filter((a) => a.tipo === 'opcao').pop();
   const oficiais = minhas.filter((a) => a.tipo === 'roteiro_oficial');
-  const corpo = [...carrossel(p)];
+  const corpo = [...carrossel(p), blocoTextos(p)];
 
   corpo.push(el('div', { class: 'bloco' },
     el('div', { class: 'estado' },
@@ -270,7 +342,13 @@ function desenhar() {
       el('button', { class: 'botao', onclick: usarPontoAtual }, 'Usar o ponto atual do vídeo')),
     p.video && el('div', { id: 'f-quadro' }),
     p.slides.length > 1 && !p.video && el('label', { for: 'f-slide' }, ehDestaque(p) ? 'Em qual parte?' : 'Em qual slide?'),
-    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide' }, el('option', { value: '' }, ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, ehDestaque(p) ? (i ? 'Story ' + i : 'A capa') : 'Slide ' + (i + 1)))),
+    p.slides.length > 1 && !p.video && el('div', { class: 'mini-slide' },
+      el('button', { class: 'botao', 'aria-label': 'Slide anterior', onclick: () => carrossel.ir(-1) }, '‹'),
+      el('img', { id: 'f-mini', src: p.slides[indiceAtual()], alt: 'Slide em que o ajuste vai' }),
+      el('button', { class: 'botao', 'aria-label': 'Próximo slide', onclick: () => carrossel.ir(1) }, '›'),
+      el('span', { id: 'f-mini-n', class: 'dica' }, (ehDestaque(p) ? 'Parte ' : 'Slide ') + (indiceAtual() + 1) + ' de ' + p.slides.length)),
+    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide', onchange: (e) => { if (e.target.value) irParaSlide(+e.target.value - 1); } }, el('option', { value: '' }, ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, ehDestaque(p) ? (i ? 'Story ' + i : 'A capa') : 'Slide ' + (i + 1)))),
+    p.slides.length > 1 && !p.video && el('p', { class: 'dica' }, 'O campo acompanha o slide que está na tela. Para pedir no post inteiro, escolha "' + (ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro') + '".'),
     el('label', {}, 'Fale (áudio)'),
     el('div', { class: 'gravador' }, el('button', { class: 'gravar', id: 'gravar', onclick: alternarGravacao }, '🎙 Gravar áudio'), el('span', { id: 'tempo', class: 'dica' })),
     el('label', { for: 'f-texto' }, soVoz ? 'Ou cole o roteiro escrito' : 'Ou escreva'),
@@ -282,8 +360,7 @@ function desenhar() {
     el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: () => alternarForm(false) }, 'Cancelar'), el('button', { class: 'botao azul', onclick: enviarAjuste }, 'Enviar')),
     !ENVIO_URL && el('p', { class: 'dica' }, 'Versão de teste: por enquanto o pedido fica guardado só neste aparelho.')));
 
-  if (!ehDestaque(p)) corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Legenda'),
-    el('div', { class: 'legenda-post' + (p.legenda ? '' : ' vazia') }, p.legenda || 'Legenda ainda a definir.')));
+  if (!ehDestaque(p)) corpo.push(blocoLegenda(p, minhas));
 
   const linhas = [...(p.historico || []).map((h) => ({ ...h, classe: classeDe(h.quem) })),
     ...historicoDe(p.id).map((a) => ({ versao: a.versao, quando: a.quando, quem: autorDe(a), classe: classeDe(autorDe(a)) + (a.desfeita ? ' desfeita' : ''), pendente: !!a.local, texto: textoDa(a), momento: a.momento, quadro: a.quadro, acao: a }))];
@@ -300,6 +377,7 @@ function desenhar() {
 }
 function textoDa(a) {
   if (a.tipo === 'aprovar') return 'Aprovou a versão ' + a.versao + '.';
+  if (a.tipo === 'legenda') return 'Editou a legenda.';
   if (a.tipo === 'opcao') return 'Escolheu: ' + a.texto + '.';
   if (a.tipo === 'puxar') return 'Pediu para puxar do stand-by para ' + a.texto + '.';
   if (a.tipo === 'data') return 'Pediu para postar em ' + a.texto + '.';
@@ -322,9 +400,9 @@ function alternarForm(mostrar, modo) {
   alternarForm.aberto = !!mostrar;
   if (modo) alternarForm.modo = modo;
   if (mudou || !mostrar) pararGravacao(true);
-  if (mudou) { const pos = carrossel.trilho ? carrossel.trilho.scrollLeft : 0; desenhar(); if (carrossel.trilho) carrossel.trilho.scrollLeft = pos; }
+  if (mudou) redesenhar();
   const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
-  if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (mostrar) { const s = $('#f-slide'); if (s) { s.value = String(indiceAtual() + 1); slideAtual(indiceAtual()); } f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 function usarPontoAtual() {
   const vd = carrossel.video; if (!vd) return;

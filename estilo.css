@@ -166,3 +166,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .versao-video { border: 1px solid #dbdbdb; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .versao-video.escolhida { border-color: #0095f6; background: #f0f8ff; }
 .versao-video .acoes { margin: 0; }
+
+/* texto de cada slide (copiar e reescrever) e legenda editável */
+.texto-slide { white-space: pre-line; background: #fafafa; border: 1px solid #efefef; border-radius: 10px; padding: 10px 12px; font-size: 14px; user-select: text; -webkit-user-select: text; }
+.legenda-post { user-select: text; -webkit-user-select: text; }
+textarea.editar-legenda { width: 100%; min-height: 320px; font: inherit; font-size: 14px; line-height: 1.45; padding: 10px 12px; border: 1px solid #c7c7c7; border-radius: 10px; box-sizing: border-box; resize: vertical; }
+details.original { margin-top: 10px; font-size: 13px; }
+details.original summary { color: var(--suave); cursor: pointer; }
+details.original .legenda-post { margin-top: 6px; color: var(--suave); }
+.mini-slide { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.mini-slide img { width: 64px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid #dbdbdb; }
+.mini-slide .botao { min-width: 40px; padding: 6px 10px; }
