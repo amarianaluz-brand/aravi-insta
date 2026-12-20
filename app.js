@@ -140,7 +140,7 @@ function quadroPost(p) {
   const aqui = p.link ? { class: 'quadro', href: p.link, target: '_blank', rel: 'noopener' } : { class: 'quadro', onclick: () => abrir(p.id) };
   return el(p.link ? 'a' : 'button', { ...aqui, 'aria-label': p.titulo + ', ' + NOMES[st] },
     el('img', { src: p.capa, alt: '', loading: 'lazy' }),
-    p.previa && el('span', { class: 'tarja-previa' }, 'prévia'),
+    p.previa && el('span', { class: 'tarja-previa' }, typeof p.previa === 'string' ? p.previa : 'prévia'),
     svg(p.tipo),
     el('span', { class: 'tarja' }, el('i', { class: 'ponto s-' + st }), rotulo));
 }

@@ -17,22 +17,22 @@
   "destaques": [
    {
     "nome": "Obras",
-    "img": "artes/perfil/destaque-1.jpg?v=202612200925"
+    "img": "artes/perfil/destaque-1.jpg?v=202612200926"
    },
    {
     "nome": "Projetos",
-    "img": "artes/perfil/destaque-2.jpg?v=202612200925"
+    "img": "artes/perfil/destaque-2.jpg?v=202612200926"
    },
    {
     "nome": "Dia a dia",
-    "img": "artes/perfil/destaque-3.jpg?v=202612200925"
+    "img": "artes/perfil/destaque-3.jpg?v=202612200926"
    },
    {
     "nome": "Quem sou eu",
-    "img": "artes/perfil/destaque-4.jpg?v=202612200925"
+    "img": "artes/perfil/destaque-4.jpg?v=202612200926"
    }
   ],
-  "avatar": "artes/perfil/avatar.jpg?v=202612200925"
+  "avatar": "artes/perfil/avatar.jpg?v=202612200926"
  },
  "destaques": [],
  "posts": [
@@ -45,22 +45,23 @@
    "status": "planejado",
    "versao": 1,
    "legenda": "Um piano na sala, uma parede cheia de lembranças de viagem e uma passagem só para o gato. O Apê Canela ficou pronto.\n\nO apartamento era antigo, com azulejos da época e ambientes fechados. A família queria uma casa com a cara dela, cheia de memórias, mas prática para a rotina.\n\nA gente integrou estar e jantar em um só ambiente, com o piano e a mesa redonda lado a lado e a galeria de quadros transformando a parede em história. Na cozinha, o azulejo artesanal verde e a janela em fita levam luz para a bancada, e uma cristaleira com portas de correr em vidro canelado guarda os eletros sem pesar.\n\nCada um tem o seu lugar: o quarto do casal ganhou luz indireta e marcenaria clara, o quarto das crianças deixa os livros à mostra e até o gato tem passagem própria pela porta da lavanderia.\n\nArrasta para ver o antes e o depois. Se você quer um projeto assim, de ponta a ponta, fala comigo.\n\nProjeto e execução: Aravi Arquitetura. Fotos: @evertonl.foto\n\n#arqoctavioaravi #arquiteturabrasilia #antesedepois #interiores #reforma",
-   "nota": "Falta a metragem do Apê Canela para a capa (está XX m²). As fotos ainda são as prévias do Everton com marca d'água: trocamos pelas finais quando chegarem.",
+   "nota": "Fotos prévias: estamos aguardando as fotos finais do Everton, sem marca d'água. Assim que chegarem, trocamos nas artes. Falta também a metragem do Apê Canela para a capa (está XX m²).",
+   "previa": "fotos prévias",
    "historico": [],
    "slides": [
-    "artes/2026-12-22-carrossel-ape-canela/01.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/02.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/03.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/04.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/05.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/06.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/07.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/08.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/09.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/10.jpg?v=202612200925",
-    "artes/2026-12-22-carrossel-ape-canela/11.jpg?v=202612200925"
+    "artes/2026-12-22-carrossel-ape-canela/01.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/02.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/03.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/04.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/05.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/06.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/07.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/08.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/09.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/10.jpg?v=202612200926",
+    "artes/2026-12-22-carrossel-ape-canela/11.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-22-carrossel-ape-canela/capa.jpg?v=202612200925"
+   "capa": "artes/2026-12-22-carrossel-ape-canela/capa.jpg?v=202612200926"
   },
   {
    "id": "2026-12-23-reels-ape-tato",
@@ -81,9 +82,9 @@
    ],
    "drive": "https://drive.google.com/drive/folders/1poa23MOXoXydjS0ieklWQ1rL_ij6-cN7",
    "slides": [
-    "artes/2026-12-23-reels-ape-tato/01.jpg?v=202612200925"
+    "artes/2026-12-23-reels-ape-tato/01.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-23-reels-ape-tato/capa.jpg?v=202612200925",
+   "capa": "artes/2026-12-23-reels-ape-tato/capa.jpg?v=202612200926",
    "video": "artes/2026-12-23-reels-ape-tato/video.mp4"
   },
   {
@@ -95,7 +96,8 @@
    "status": "planejado",
    "versao": 1,
    "legenda": "A Catedral, o Congresso e o desenho dos azulejos de Athos Bulcão na parede da sala. Foi assim que a brasilidade entrou no Apê Soho.\n\nQuando os clientes chegaram, o apartamento tinha boa estrutura, mas nada ali contava a história deles. A cozinha ficava fechada atrás de uma bancada escura e os ambientes não conversavam entre si.\n\nA gente abriu a cozinha para a sala e transformou a bancada em balcão, para quem cozinha participar da conversa. A marcenaria amadeirada aquece o espaço e guarda tudo até o teto, e um painel de vidro canelado separa a lavanderia sem roubar a luz natural.\n\nNa sala, o rack suspenso e as prateleiras com luz indireta abrem espaço para livros e coleções. E o cantinho do café, com cristaleira iluminada, virou o ritual preferido da casa.\n\nArrasta para ver o antes e o depois. Se você quer um projeto assim, de ponta a ponta, fala comigo.\n\nProjeto e execução: Aravi Arquitetura. Fotos: @evertonl.foto\n\n#arqoctavioaravi #arquiteturabrasilia #antesedepois #interiores #brasilidade",
-   "nota": "Faltam a metragem do Apê Soho para a capa (está XX m²) e os fornecedores para os créditos da legenda. As fotos ainda são as prévias do Everton com marca d'água: trocamos pelas finais quando chegarem.",
+   "nota": "Fotos prévias: estamos aguardando as fotos finais do Everton, sem marca d'água. Assim que chegarem, trocamos nas artes. Faltam também a metragem do Apê Soho para a capa (está XX m²) e os fornecedores para os créditos da legenda.",
+   "previa": "fotos prévias",
    "historico": [
     {
      "versao": 1,
@@ -105,18 +107,18 @@
     }
    ],
    "slides": [
-    "artes/2026-12-26-carrossel-ape-soho/01.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/02.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/03.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/04.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/05.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/06.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/07.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/08.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/09.jpg?v=202612200925",
-    "artes/2026-12-26-carrossel-ape-soho/10.jpg?v=202612200925"
+    "artes/2026-12-26-carrossel-ape-soho/01.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/02.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/03.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/04.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/05.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/06.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/07.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/08.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/09.jpg?v=202612200926",
+    "artes/2026-12-26-carrossel-ape-soho/10.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-26-carrossel-ape-soho/capa.jpg?v=202612200925"
+   "capa": "artes/2026-12-26-carrossel-ape-soho/capa.jpg?v=202612200926"
   },
   {
    "id": "2026-12-28-reels-ape-soho",
@@ -127,7 +129,8 @@
    "status": "planejado",
    "versao": 1,
    "legenda": "Sejam bem-vindos ao Apê Soho.\n\nUm apartamento que abriu a cozinha para a sala e trouxe Brasília para a parede, com a Catedral, o Congresso e o desenho dos azulejos de Athos Bulcão.\n\nA marcenaria amadeirada aquece a cozinha, o vidro canelado separa a lavanderia sem tirar a luz e o cantinho do café, com cristaleira iluminada, virou o lugar preferido da casa.\n\nGostou? Me conta qual detalhe você levaria para a sua casa.\n\n#arqoctavioaravi #arquiteturabrasilia #interiores #brasilidade",
-   "nota": "Tem duas versões do vídeo. Assista as duas e escolha a que vai ao ar.",
+   "nota": "Fotos prévias: estamos aguardando as fotos finais do Everton, sem marca d'água. Assim que chegarem, trocamos nas artes. A capa usa uma dessas prévias. Tem duas versões do vídeo: assista as duas e escolha a que vai ao ar.",
+   "previa": "fotos prévias",
    "historico": [
     {
      "versao": 1,
@@ -138,9 +141,9 @@
    ],
    "drive": "https://drive.google.com/drive/folders/1Figxn_3nPXNJkVyquDQfGI-0e-DwoNqZ",
    "slides": [
-    "artes/2026-12-28-reels-ape-soho/01.jpg?v=202612200925"
+    "artes/2026-12-28-reels-ape-soho/01.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-28-reels-ape-soho/capa.jpg?v=202612200925",
+   "capa": "artes/2026-12-28-reels-ape-soho/capa.jpg?v=202612200926",
    "video": "artes/2026-12-28-reels-ape-soho/video-a.mp4",
    "opcoes": {
     "pergunta": "Qual versão do vídeo você prefere?",
@@ -165,13 +168,14 @@
    "status": "planejado",
    "versao": 1,
    "legenda": "Você consegue imaginar esse apartamento antigo virando um lar cheio de memória?\n\nNo Apê Canela, o piano divide a sala com a mesa de jantar, a galeria de quadros conta as viagens da família e o tapete vermelho lembra que casa é lugar de descansar.\n\nE até o gato ganhou passagem própria. Me conta qual detalhe você levaria para a sua casa.\n\n#arqoctavioaravi #arquiteturabrasilia #antesedepois #interiores",
-   "nota": "Tem duas versões do vídeo. Assista as duas e escolha a que vai ao ar.",
+   "nota": "Fotos prévias: estamos aguardando as fotos finais do Everton, sem marca d'água. Assim que chegarem, trocamos nas artes. A capa usa uma dessas prévias. Tem duas versões do vídeo: assista as duas e escolha a que vai ao ar.",
+   "previa": "fotos prévias",
    "historico": [],
    "drive": "https://drive.google.com/drive/folders/1Xk0XH7e8BmsR-yGvCOl6_QDsl1xK5iBP",
    "slides": [
-    "artes/2026-12-29-reels-ape-canela/01.jpg?v=202612200925"
+    "artes/2026-12-29-reels-ape-canela/01.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-29-reels-ape-canela/capa.jpg?v=202612200925",
+   "capa": "artes/2026-12-29-reels-ape-canela/capa.jpg?v=202612200926",
    "video": "artes/2026-12-29-reels-ape-canela/video-a.mp4",
    "opcoes": {
     "pergunta": "Qual versão do vídeo você prefere?",
@@ -198,18 +202,18 @@
    "legenda": "Antes, durante e depois do nosso próprio escritório.\n\nQuando a gente chegou na CLN 309, era uma sala vazia, de piso escuro e paredes cinza. O que tinha de melhor estava do lado de fora: a luz e o verde da Asa Norte entrando pelas janelas.\n\nO processo foi o mesmo que a gente faz com cada cliente. Primeiro a planta, com cada ponto de luz, tomada e móvel pensado para a rotina da equipe. Depois o 3D, para ver o espaço pronto antes de começar a obra. E aí a execução, acompanhada de perto do início ao fim.\n\nO resultado é um escritório aberto, com estações junto às janelas, azulejos autorais que trazem Brasília para dentro e uma materioteca à mão para escolher os materiais junto com você.\n\nFechar o ano mostrando a nossa própria casa tem um significado especial. Obrigado a cada cliente que passou por aqui em 2026. Vem tomar um café com a gente no ano que vem.\n\nProjeto e execução: Aravi Arquitetura\n\n#arqoctavioaravi #arquiteturabrasilia #antesedepois #escritoriodearquitetura #processodeprojeto",
    "historico": [],
    "slides": [
-    "artes/2026-12-30-carrossel-escritorio-aravi/01.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/02.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/03.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/04.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/05.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/06.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/07.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/08.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/09.jpg?v=202612200925",
-    "artes/2026-12-30-carrossel-escritorio-aravi/10.jpg?v=202612200925"
+    "artes/2026-12-30-carrossel-escritorio-aravi/01.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/02.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/03.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/04.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/05.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/06.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/07.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/08.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/09.jpg?v=202612200926",
+    "artes/2026-12-30-carrossel-escritorio-aravi/10.jpg?v=202612200926"
    ],
-   "capa": "artes/2026-12-30-carrossel-escritorio-aravi/capa.jpg?v=202612200925"
+   "capa": "artes/2026-12-30-carrossel-escritorio-aravi/capa.jpg?v=202612200926"
   },
   {
    "id": "2027-01-05-reels-ape-horizonte",
@@ -230,9 +234,9 @@
    ],
    "drive": "https://drive.google.com/drive/folders/17asGguOX3VHamIUH5Lf53DWgERczVKmj",
    "slides": [
-    "artes/2027-01-05-reels-ape-horizonte/01.jpg?v=202612200925"
+    "artes/2027-01-05-reels-ape-horizonte/01.jpg?v=202612200926"
    ],
-   "capa": "artes/2027-01-05-reels-ape-horizonte/capa.jpg?v=202612200925",
+   "capa": "artes/2027-01-05-reels-ape-horizonte/capa.jpg?v=202612200926",
    "video": "artes/2027-01-05-reels-ape-horizonte/video.mp4"
   }
  ],
@@ -242,73 +246,73 @@
    "link": "https://www.instagram.com/p/DbtqsObGiFx/",
    "tipo": "carrossel",
    "fixado": true,
-   "capa": "artes/no-ar/01.jpg?v=202612200925"
+   "capa": "artes/no-ar/01.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/DbZAhN0Gn4F/",
    "tipo": "carrossel",
    "fixado": true,
-   "capa": "artes/no-ar/02.jpg?v=202612200925"
+   "capa": "artes/no-ar/02.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/DgyDSAhESs1/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/03.jpg?v=202612200925"
+   "capa": "artes/no-ar/03.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/DgvejeVFQeo/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/04.jpg?v=202612200925"
+   "capa": "artes/no-ar/04.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/Dgs5sKXEa6y/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/05.jpg?v=202612200925"
+   "capa": "artes/no-ar/05.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/reel/DgaQIQ2vyg2/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/06.jpg?v=202612200925"
+   "capa": "artes/no-ar/06.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/DgNYKCqoNKI/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/07.jpg?v=202612200925"
+   "capa": "artes/no-ar/07.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/reel/DgIOln1vtzx/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/08.jpg?v=202612200925"
+   "capa": "artes/no-ar/08.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/Df97WKeIFWP/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/09.jpg?v=202612200925"
+   "capa": "artes/no-ar/09.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/reel/Df4zwDhzskg/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/10.jpg?v=202612200925"
+   "capa": "artes/no-ar/10.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/p/DTlnFibjgFV/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/11.jpg?v=202612200925"
+   "capa": "artes/no-ar/11.jpg?v=202612200926"
   },
   {
    "link": "https://www.instagram.com/reel/DfiOCKiy_Ws/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/12.jpg?v=202612200925"
+   "capa": "artes/no-ar/12.jpg?v=202612200926"
   }
  ],
  "respostas": []
