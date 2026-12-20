@@ -178,7 +178,7 @@ function montarGrade() {
 const achar = (id) => [...todos(), ...destaques()].find((p) => p.id === id);
 function abrir(id, empurrar = true) {
   const p = achar(id); if (!p) return;
-  aberto = p; blocoLegenda.editando = false; alternarForm.quadro = ''; alternarForm.aberto = false; alternarForm.modo = 'ajuste'; pararGravacao(true);
+  aberto = p; blocoLegenda.editando = false; alternarForm.quadro = ''; alternarForm.aberto = false; alternarForm.modo = 'ajuste'; alternarForm.inteiro = false; pararGravacao(true);
   $('#p-titulo').textContent = p.titulo;
   $('#p-sub').textContent = ehDestaque(p) ? 'destaque · capa + ' + (p.slides.length - 1) + ' stories' : [dataDe(p) && dataCurta(dataDe(p)), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
   desenhar();
@@ -200,7 +200,7 @@ function carrossel(p) {
     const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
     if (i === trilho.atual) return; trilho.atual = i;
     contador.textContent = i + 1 + '/' + n; [...pontos.children].forEach((x, k) => x.classList.toggle('atual', k === i));
-    const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);  // o campo do ajuste acompanha o slide da tela
+    const sel = $('#f-slide'); if (sel && !alternarForm.inteiro) sel.value = String(i + 1);  // o campo do ajuste acompanha o slide da tela (menos depois de 'ajuste no post inteiro')
     slideAtual(i);
   }, { passive: true });
   trilho.atual = 0; carrossel.trilho = trilho; carrossel.video = p.video ? midias[0] : null; carrossel.ir = ir;
@@ -244,6 +244,7 @@ function blocoTextos(p) {
 function reescreverSlide() {
   const p = aberto, i = indiceAtual();
   alternarForm(true, 'ajuste');
+  alternarForm.inteiro = false; marcarInteiro();
   const s = $('#f-slide'); if (s) s.value = String(i + 1);
   const t = $('#f-texto'); if (t) { t.value = 'Novo texto' + (p.slides.length > 1 && !p.video ? ' do slide ' + (i + 1) : ' da capa') + ':\n' + textoDoSlide(p, i); t.focus(); }
 }
@@ -347,8 +348,9 @@ function desenhar() {
       el('img', { id: 'f-mini', src: p.slides[indiceAtual()], alt: 'Slide em que o ajuste vai' }),
       el('button', { class: 'botao', 'aria-label': 'Próximo slide', onclick: () => carrossel.ir(1) }, '›'),
       el('span', { id: 'f-mini-n', class: 'dica' }, (ehDestaque(p) ? 'Parte ' : 'Slide ') + (indiceAtual() + 1) + ' de ' + p.slides.length)),
-    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide', onchange: (e) => { if (e.target.value) irParaSlide(+e.target.value - 1); } }, el('option', { value: '' }, ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, ehDestaque(p) ? (i ? 'Story ' + i : 'A capa') : 'Slide ' + (i + 1)))),
-    p.slides.length > 1 && !p.video && el('p', { class: 'dica' }, 'O campo acompanha o slide que está na tela. Para pedir no post inteiro, escolha "' + (ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro') + '".'),
+    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide', onchange: (e) => { alternarForm.inteiro = !e.target.value; marcarInteiro(); if (e.target.value) irParaSlide(+e.target.value - 1); } }, el('option', { value: '' }, ehDestaque(p) ? 'O destaque inteiro' : 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, ehDestaque(p) ? (i ? 'Story ' + i : 'A capa') : 'Slide ' + (i + 1)))),
+    p.slides.length > 1 && !p.video && el('div', { class: 'acoes' }, el('button', { class: 'botao', id: 'f-inteiro', onclick: ajusteInteiro }, ehDestaque(p) ? 'Ajuste no destaque inteiro' : 'Ajuste no post inteiro')),
+    p.slides.length > 1 && !p.video && el('p', { class: 'dica', id: 'f-slide-dica' }, ''),
     el('label', {}, 'Fale (áudio)'),
     el('div', { class: 'gravador' }, el('button', { class: 'gravar', id: 'gravar', onclick: alternarGravacao }, '🎙 Gravar áudio'), el('span', { id: 'tempo', class: 'dica' })),
     el('label', { for: 'f-texto' }, soVoz ? 'Ou cole o roteiro escrito' : 'Ou escreva'),
@@ -397,12 +399,22 @@ async function pedirStandby() { const a = await gravar(base('standby')); desenha
 async function voltarFeed() { const a = await gravar(base('feed')); desenhar(); avisar('Pedido anotado: o post volta ao feed.', a); }
 function alternarForm(mostrar, modo) {
   const mudou = mostrar && modo && modo !== alternarForm.modo;
-  alternarForm.aberto = !!mostrar;
+  const estavaAberto = alternarForm.aberto; alternarForm.aberto = !!mostrar;
   if (modo) alternarForm.modo = modo;
   if (mudou || !mostrar) pararGravacao(true);
   if (mudou) redesenhar();
   const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
-  if (mostrar) { const s = $('#f-slide'); if (s) { s.value = String(indiceAtual() + 1); slideAtual(indiceAtual()); } f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (mostrar && !estavaAberto) alternarForm.inteiro = false;
+  if (mostrar) { const s = $('#f-slide'); if (s) { s.value = alternarForm.inteiro ? '' : String(indiceAtual() + 1); slideAtual(indiceAtual()); marcarInteiro(); } f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function ajusteInteiro() {  // trava o campo em 'post inteiro': passar os slides não muda mais a escolha
+  alternarForm.inteiro = true; const s = $('#f-slide'); if (s) s.value = ''; marcarInteiro();
+}
+function marcarInteiro() {
+  const b = $('#f-inteiro'), d = $('#f-slide-dica'); if (!b) return;
+  const dest = aberto && ehDestaque(aberto), nome = dest ? 'destaque inteiro' : 'post inteiro';
+  b.className = 'botao' + (alternarForm.inteiro ? ' primario' : ''); b.textContent = (alternarForm.inteiro ? '✓ ' : '') + 'Ajuste no ' + nome;
+  if (d) d.textContent = alternarForm.inteiro ? 'O pedido vale para o ' + nome + '. Para voltar a um ' + (dest ? 'story' : 'slide') + ', escolha no campo acima.' : 'O campo acompanha o ' + (dest ? 'story' : 'slide') + ' que está na tela.';
 }
 function usarPontoAtual() {
   const vd = carrossel.video; if (!vd) return;
