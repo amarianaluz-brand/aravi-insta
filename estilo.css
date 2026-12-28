@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .pendente { font-size: 11px; background: #fff3bf; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
 
 .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f1419; color: #fff; padding: 10px 16px; border-radius: 24px; z-index: 40; font-size: 13px; max-width: 90vw; text-align: center; }
-.botao { text-decoration: none; color: inherit; display: block; }
+.botao { text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: center; gap: 4px; line-height: 1.2; min-height: 44px; }
 .botao.primario, .botao.azul { color: #fff; }
 
 .chat { grid-column: 1 / -1; padding: 8px 12px 24px; display: flex; flex-direction: column; gap: 8px; }
@@ -193,3 +193,11 @@ details.original .legenda-post { margin-top: 6px; color: var(--suave); }
 .quadro.vaga { opacity: .25; }
 .quadro.arrastado { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; box-shadow: 0 10px 28px rgba(0,0,0,.4); border-radius: 6px; }
 .quadro.arrastado .tarja { display: none; }
+
+/* chat entre pessoas */
+.bolha.outro { align-self: flex-start; background: var(--cinza); border-bottom-left-radius: 4px; }
+.bolha .tique { font-size: 12px; letter-spacing: -3px; color: var(--suave); margin-left: 2px; }
+.bolha .tique.lida { color: #34b7f1; }
+.chat-vazio { text-align: center; color: var(--suave); padding: 40px 16px; margin: 0; }
+
+.bolha.transcricao { font-size: 13px; font-style: italic; opacity: .92; margin-top: -4px; }
